@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Puck Academy course builder prototype</title>
+<style>
+@font-face{font-family:Puck;src:url({{font}}) format("woff2")}
+*{box-sizing:border-box}
+:root:not([style]){color-scheme:dark}
+body{margin:0}
+/* everything in #app is the game's own UI, laid out at 1280 wide and scaled */
+#app{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 35%,#b7cbdc,#7f9ab3 55%,#56708a);touch-action:none;user-select:none;outline:0}
+#app>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#app.place>canvas{cursor:crosshair}#app.drag>canvas{cursor:grabbing}#app.over>canvas{cursor:pointer}
+#ui{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;font-family:Puck,"Noto Sans",sans-serif;font-weight:700;font-size:20px;color:#fff;text-transform:uppercase;letter-spacing:.2px;-webkit-text-stroke:.4px currentColor}
+#ui button,#ui input,#ui textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radius:0;background:#404040;text-transform:inherit;-webkit-text-stroke:inherit;pointer-events:auto}
+#ui button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 16px;white-space:nowrap}
+#ui button:hover{background:#4f4f4f}
+#ui button:focus-visible,#ui input:focus-visible,#ui textarea:focus-visible{outline:3px solid #7ab8ff;outline-offset:-3px}
+#ui button.on,#ui button.go{background:#fff;color:#323232}
+#ui button.go:hover{background:#ddd}
+#ui button:disabled{background:#3a3a3a;color:#7d7d7d;cursor:default}
+svg{width:26px;height:26px;flex:none}
+.bar{position:absolute;background:#323232;pointer-events:auto;display:flex;align-items:center}
+.tl{left:0;top:0;height:60px;padding-right:20px;font-size:25px}.tl button{width:60px;height:60px;padding:0!important;background:none!important}.tl button:hover{background:#4f4f4f!important}
+.tc{top:0;left:50%;transform:translateX(-50%);height:60px;padding:0 8px;gap:4px}.tc button{width:46px;height:46px;padding:0!important}.tc i{width:12px}
+.tr{right:0;top:0;height:60px;padding:0 8px;gap:6px}.tr button{height:46px;font-size:22px}
+.say{left:50%;transform:translateX(-50%);height:40px;padding:0 16px;white-space:nowrap;gap:10px;background:rgba(50,50,50,.92)}.say button{height:30px;padding:0 10px!important;font-size:18px;background:#5a5a5a!important}.say button:disabled{background:#404040!important}
+.say em{font-style:normal;text-transform:none;font-size:18px;-webkit-text-stroke:0;color:#d5d5d5}
+.shelf{left:0;right:0;bottom:0;height:138px;justify-content:safe center;gap:8px;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.shelf button{width:124px;height:116px;flex:none;flex-direction:column;gap:0!important;padding:0!important;font-size:17px}
+.shelf img{width:116px;height:80px;display:block;pointer-events:none}
+.cats{position:absolute;left:50%;transform:translateX(-50%);bottom:138px;display:flex;gap:4px}
+.cats button{height:46px;background:#262626;font-size:20px}.cats button.on{background:#323232!important;color:#fff!important;box-shadow:inset 0 4px #fff}
+/* menu windows */
+.win{position:absolute;left:50%;top:50%;width:1160px;height:690px;background:#323232;padding:6px 16px 16px;pointer-events:auto;transform-origin:50% 50%;display:flex;flex-direction:column}
+.title{height:58px;font-size:30px;display:flex;align-items:center;justify-content:space-between}.title span{display:flex;align-items:center}
+.title .x{width:44px;height:44px;background:#c80000!important;padding:0!important}.title .bk{width:44px;height:44px;margin-right:10px;padding:0!important}
+.tabs,.seg,.two{display:flex;gap:4px}.tabs{margin-bottom:10px}.tabs button{flex:1;height:44px;font-size:22px}.seg{margin-bottom:8px}.seg button{flex:1;height:42px;padding:0!important}.two{margin-top:8px}.two button{flex:1;height:52px;padding:0!important}
+.body{flex:1;min-height:0;display:flex;gap:14px}.list{width:370px;display:flex;flex-direction:column}
+.rows{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff #2d2d2d;touch-action:pan-y}
+.r{width:100%;height:60px;margin-bottom:5px;padding:0 14px!important;justify-content:flex-start!important;font-size:22px!important;text-align:left}.r>span{flex:1;line-height:1.1}.r small{display:block;font-size:16px;color:#bfbfbf;-webkit-text-stroke:0}.r.on small{color:#5a5a5a}
+.lk{flex:none!important;display:flex;align-items:center;gap:6px;font-size:18px;opacity:.8}.lk svg{width:18px}
+.chip{width:14px;height:14px;flex:none}
+.pv{flex:1;min-width:0;display:flex;flex-direction:column}.pv>img{width:744px;height:400px;display:block;background:radial-gradient(110% 100% at 50% 35%,#a9b9c6,#71869a 60%,#4d6074)}
+.pv h2{font-size:31px;margin:8px 0 0;line-height:1.1}.tip{font-size:18px;color:#c8c8c8;text-transform:none;-webkit-text-stroke:0;line-height:1.35}
+.act{display:flex;gap:10px;align-items:center;margin-top:auto}.act button{height:50px}.act .go{min-width:160px;font-size:24px}.act .s{flex:1;color:#bfbfbf}
+.f{margin-bottom:12px}.f label,.f p{display:block;margin:0 0 5px}.f input,.f textarea{width:100%;background:#2d2d2d!important;font-size:21px;padding:9px 12px;text-transform:none!important;resize:none;display:block;user-select:text}
+.st{display:flex;align-items:center;background:#404040;height:52px;padding:0 4px 0 14px;margin-bottom:5px;gap:10px}.st b{flex:1}.st button{width:44px;height:44px;background:#2d2d2d;padding:0!important;font-size:26px}.st output{width:64px;text-align:center}
+.terms a{color:#fff;pointer-events:auto}
+.clock{top:0;left:50%;transform:translateX(-50%);height:64px;padding:0 22px;gap:22px;font-size:32px}.clock svg{width:30px;height:30px;margin-right:8px}.clock span{display:flex;align-items:center}
+</style></head><body><div id="app" tabindex="0"><div id="ui"></div></div>
+<script>{{js}}</script></body></html>

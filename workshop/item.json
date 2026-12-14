@@ -1,0 +1,27 @@
+{
+  "publishedFileId": "3835606855",
+  "title": "Puck Academy: Stickhandling, Shooting & Course Editor (Beta)",
+  "descriptionFile": "description.bbcode",
+  "tags": [
+    "Mod",
+    "Client-sided",
+    "Server-sided",
+    "B1572"
+  ],
+  "visibility": "public",
+  "contentFolder": "content",
+  "preview": "extra/drill-builder/00-cover.jpg",
+  "gallery": [
+    "extra/drill-builder/01-poster.jpg",
+    "extra/drill-builder/02-course.jpg",
+    "extra/drill-builder/03-stages.jpg",
+    "extra/drill-builder/04-pass.jpg",
+    "extra/drill-builder/05-action.jpg",
+    "extra/drill-builder/06-gear.jpg",
+    "extra/drill-builder/07-goal.jpg",
+    "extra/drill-builder/08-show.jpg",
+    "extra/goalie-1-hook.jpg"
+  ],
+  "changeNote": "v1.7.0 — Course editor beta for Puck B1572. Open Practice, press F6 and choose Courses to build timed routes, custom drills with up to 12 stages, or shot packs. Add passing partners, moving defenders, tires, deke bars and rebounders. Test your work, share a code or publish to the Workshop. Update both the client and server for custom training.",
+  "galleryUploaded": true
+}

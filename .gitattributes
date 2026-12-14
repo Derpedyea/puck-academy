@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.bin binary
+*.woff2 binary
+docs/courses/prototype.html linguist-generated=true

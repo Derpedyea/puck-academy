@@ -1,0 +1,35 @@
+src/bin/
+src/obj/
+tools/WorkshopUpload/bin/
+tools/WorkshopUpload/obj/
+workshop/raw/*.png
+workshop/content/
+
+# Local work notes, test output and credentials
+/STATUS.md
+/.t3/
+.env
+.env.*
+!.env.example
+*.log
+/PuckControl_*.json
+/goalie-*.mp4
+steam_appid.txt
+
+# Local tools and game binaries
+__pycache__/
+*.py[cod]
+*.dll
+*.pdb
+*.so
+.vs/
+.idea/
+*.csproj.user
+
+# Keep disposable game installations and server data out of Git
+Puck_Data/
+pc-puck_Data/
+PuckControl_*.json.*
+server_config.json
+*_steam_ids.json
+banned_ip_addresses.json

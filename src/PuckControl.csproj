@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>PuckControl</AssemblyName>
+    <RootNamespace>PuckControl</RootNamespace>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>1.7.0</Version>
+    <!-- Omit the local checkout path from the debug directory of shipped DLLs. -->
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=/src</PathMap>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- Override with: dotnet build -p:PuckDir=/path/to/Puck -->
+    <PuckDir Condition="'$(PuckDir)' == ''">$(PUCK_DIR)</PuckDir>
+    <PuckDir Condition="'$(PuckDir)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Puck</PuckDir>
+    <Managed>$(PuckDir)/Puck_Data/Managed</Managed>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Puck"><HintPath>$(Managed)/Puck.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Puck.Core"><HintPath>$(Managed)/Puck.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Puck.UI"><HintPath>$(Managed)/Puck.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(Managed)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(Managed)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Netcode.Runtime"><HintPath>$(Managed)/Unity.Netcode.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Networking.Transport"><HintPath>$(Managed)/Unity.Networking.Transport.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(Managed)/Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Collections"><HintPath>$(Managed)/Unity.Collections.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(Managed)/UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIElementsModule"><HintPath>$(Managed)/UnityEngine.UIElementsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(Managed)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="com.rlabrecque.steamworks.net"><HintPath>$(Managed)/com.rlabrecque.steamworks.net.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(Managed)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(Managed)/UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(Managed)/UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- F6 menu tile images, rendered by tools/make-thumbs.sh -->
+    <EmbeddedResource Include="../assets/thumbs/*.jpg" LogicalName="thumbs/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../LICENSE;../PUCK-EXCEPTION.txt;../licenses/Apache-2.0.txt"
+                      LogicalName="licenses/%(Filename)%(Extension)" />
+    <!-- HUD icons: Material Symbols (Apache 2.0, google/material-design-icons) + our gate/cone, see assets/icons/src -->
+    <EmbeddedResource Include="../assets/icons/*.png" LogicalName="icons/%(Filename)%(Extension)" />
+    <!-- Course builder: pictures of the pieces, taken in the game: PUCKCONTROL_CAPTURE_ONLY=pieces -->
+    <EmbeddedResource Include="../assets/pieces/*.png" LogicalName="pieces/%(Filename)%(Extension)" />
+    <!-- and their shapes: built in Blender by tools/models/build.py -->
+    <EmbeddedResource Include="../assets/pieces/models.bin" LogicalName="pieces/models.bin" />
+  </ItemGroup>
+  <Target Name="CheckPuckInstall" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(PuckDir)/Puck_Data/Managed/Puck.dll')"
+           Text="Puck.dll not found in $(PuckDir)/Puck_Data/Managed. Set PUCK_DIR to your Puck installation directory." />
+  </Target>
+</Project>

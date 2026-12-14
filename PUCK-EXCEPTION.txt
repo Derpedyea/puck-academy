@@ -1,0 +1,12 @@
+Puck linking exception
+Additional permission under GNU GPL version 3, section 7
+
+The copyright holders of Puck Academy grant you permission to link or
+combine Puck Academy with the unmodified game Puck (Steam app 2994020)
+and the libraries shipped with that game, including Unity and Steamworks,
+and to convey the resulting Puck Academy binaries for use with Puck.
+
+You need not provide source code for Puck or those libraries under the GPL.
+All GPLv3 obligations for Puck Academy itself, including providing its
+Corresponding Source, still apply. This permission grants no rights to
+redistribute Puck or its libraries.
